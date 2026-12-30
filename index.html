@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apartman Yönetim Sistemi - Aidat ve Gider Takibi</title>
+  <style>
+/* === SIFIR BAĞIMLILIKLI GÖMÜLÜ TASARIM (OFFLINE & MOBİL UYUMLU) === */
+*, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e2e8f0; }
+html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { margin: 0; line-height: inherit; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
+p { margin: 0; }
+button, input, select, textarea { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; }
+button, select { text-transform: none; }
+button, [type='button'], [type='reset'], [type='submit'] { -webkit-appearance: button; background-color: transparent; background-image: none; cursor: pointer; }
+table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+svg { display: block; vertical-align: middle; }
+strong { font-weight: 700; }
+
+/* Scrollbar & Yazdırma */
+.custom-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+.custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+.custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+.custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+@media print {
+  body * { visibility: hidden; }
+  #printable-area, #printable-area * { visibility: visible; }
+  #printable-area { position: absolute; left: 0; top: 0; width: 100%; }
+  .no-print { display: none !important; }
+}
+
+/* Yetkilendirme */
+body[data-role="sakin"] .admin-only { display: none !important; }
+body[data-role="sakin"] .admin-disabled { pointer-events: none; opacity: 0.7; background-color: #f8fafc; }
+
+/* Animasyonlar */
+@keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
+.animate-ping { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+/* Display & Layout */
+.block { display: block; }
+.inline-block { display: inline-block; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+.hidden { display: none; }
+
+.flex-1 { flex: 1 1 0%; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.items-start { align-items: flex-start; }
+.items-center { align-items: center; }
+.justify-end { justify-content: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Position & Z-Index */
+.fixed { position: fixed; }
+.absolute { position: absolute; }
+.relative { position: relative; }
+.sticky { position: sticky; }
+.inset-0 { inset: 0px; }
+.top-0 { top: 0px; }
+.bottom-5 { bottom: 1.25rem; }
+.right-5 { right: 1.25rem; }
+.z-30 { z-index: 30; }
+.z-50 { z-index: 50; }
+
+/* Sizing */
+.w-2 { width: 0.5rem; }
+.w-3 { width: 0.75rem; }
+.w-4 { width: 1rem; }
+.w-5 { width: 1.25rem; }
+.w-10 { width: 2.5rem; }
+.w-12 { width: 3rem; }
+.w-full { width: 100%; }
+.min-w-\[60px\] { min-width: 60px; }
+.min-w-\[70px\] { min-width: 70px; }
+.min-w-\[90px\] { min-width: 90px; }
+.min-w-\[130px\] { min-width: 130px; }
+.min-w-\[160px\] { min-width: 160px; }
+.max-w-\[70px\] { max-width: 70px; }
+.max-w-sm { max-width: 24rem; }
+.max-w-md { max-width: 28rem; }
+.max-w-xl { max-width: 36rem; }
+.max-w-7xl { max-width: 80rem; }
+
+.h-1\.5 { height: 0.375rem; }
+.h-2 { height: 0.5rem; }
+.h-3 { height: 0.75rem; }
+.h-4 { height: 1rem; }
+.h-5 { height: 1.25rem; }
+.h-10 { height: 2.5rem; }
+.h-12 { height: 3rem; }
+.h-16 { min-height: 4rem; }
+.h-72 { min-height: 18rem; }
+.h-full { height: 100%; }
+.h-fit { height: fit-content; }
+.min-h-screen { min-height: 100vh; }
+.max-h-\[90vh\] { max-height: 90vh; }
+
+/* Spacing: Padding */
+.p-1 { padding: 0.25rem; }
+.p-2 { padding: 0.5rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+
+.pt-1 { padding-top: 0.25rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pt-3 { padding-top: 0.75rem; }
+.pt-4 { padding-top: 1rem; }
+.pr-2 { padding-right: 0.5rem; }
+.pb-2 { padding-bottom: 0.5rem; }
+.pb-3 { padding-bottom: 0.75rem; }
+.pb-4 { padding-bottom: 1rem; }
+
+/* Spacing: Margin */
+.mx-auto { margin-left: auto; margin-right: auto; }
+.ml-auto { margin-left: auto; }
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-4 { margin-top: 1rem; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+
+/* Gap & Space */
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+
+.space-x-1 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.25rem; }
+.space-x-2 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.5rem; }
+.space-x-3 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.75rem; }
+
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+.space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+
+/* Typography */
+.antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.text-\[10px\] { font-size: 10px; line-height: 1.2; }
+.text-\[11px\] { font-size: 11px; line-height: 1.3; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.leading-tight { line-height: 1.25; }
+.tracking-wide { letter-spacing: 0.025em; }
+.tracking-widest { letter-spacing: 0.1em; }
+.uppercase { text-transform: uppercase; }
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.whitespace-nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Text Colors */
+.text-white { color: #ffffff; }
+.text-slate-300 { color: #cbd5e1; }
+.text-slate-400 { color: #94a3b8; }
+.text-slate-500 { color: #64748b; }
+.text-slate-600 { color: #475569; }
+.text-slate-700 { color: #334155; }
+.text-slate-800 { color: #1e293b; }
+.text-slate-900 { color: #0f172a; }
+.text-indigo-400 { color: #818cf8; }
+.text-indigo-600 { color: #4f46e5; }
+.text-indigo-700 { color: #4338ca; }
+.text-emerald-600 { color: #059669; }
+.text-emerald-700 { color: #047857; }
+.text-emerald-800 { color: #065f46; }
+.text-rose-500 { color: #f43f5e; }
+.text-rose-600 { color: #e11d48; }
+.text-rose-700 { color: #be123c; }
+.text-rose-800 { color: #9f1239; }
+.text-amber-600 { color: #d97706; }
+.text-amber-800 { color: #92400e; }
+
+/* Background Colors */
+.bg-white { background-color: #ffffff; }
+.bg-slate-50 { background-color: #f8fafc; }
+.bg-slate-50\/60 { background-color: rgba(248, 250, 252, 0.6); }
+.bg-slate-50\/70 { background-color: rgba(248, 250, 252, 0.7); }
+.bg-slate-100 { background-color: #f1f5f9; }
+.bg-slate-200 { background-color: #e2e8f0; }
+.bg-slate-800 { background-color: #1e293b; }
+.bg-slate-900\/40 { background-color: rgba(15, 23, 42, 0.4); }
+.bg-slate-900\/50 { background-color: rgba(15, 23, 42, 0.5); }
+
+.bg-indigo-50 { background-color: #eef2ff; }
+.bg-indigo-600 { background-color: #4f46e5; }
+
+.bg-emerald-50 { background-color: #ecfdf5; }
+.bg-emerald-100 { background-color: #d1fae5; }
+.bg-emerald-400 { background-color: #34d399; }
+.bg-emerald-500 { background-color: #10b981; }
+.bg-emerald-600 { background-color: #059669; }
+
+.bg-rose-50 { background-color: #fff1f2; }
+.bg-rose-50\/40 { background-color: rgba(255, 241, 242, 0.4); }
+.bg-rose-50\/50 { background-color: rgba(255, 241, 242, 0.5); }
+.bg-rose-50\/80 { background-color: rgba(255, 241, 242, 0.8); }
+.bg-rose-100 { background-color: #ffe4e6; }
+.bg-rose-600 { background-color: #e11d48; }
+
+.bg-amber-50 { background-color: #fffbeb; }
+.bg-amber-50\/10 { background-color: rgba(255, 251, 235, 0.4); }
+.bg-amber-400 { background-color: #fbbf24; }
+
+/* Borders & Dividers */
+.border { border-width: 1px; }
+.border-t { border-top-width: 1px; }
+.border-t-2 { border-top-width: 2px; }
+.border-r { border-right-width: 1px; }
+.border-b { border-bottom-width: 1px; }
+.border-b-2 { border-bottom-width: 2px; }
+.border-collapse { border-collapse: collapse; }
+.border-transparent { border-color: transparent; }
+
+.border-slate-100 { border-color: #f1f5f9; }
+.border-slate-200 { border-color: #e2e8f0; }
+.border-slate-200\/80 { border-color: rgba(226, 232, 240, 0.8); }
+.border-slate-300 { border-color: #cbd5e1; }
+.border-indigo-200 { border-color: #c7d2fe; }
+.border-indigo-600 { border-color: #4f46e5; }
+.border-emerald-200 { border-color: #a7f3d0; }
+.border-rose-200 { border-color: #fecdd3; }
+.border-rose-300 { border-color: #fda4af; }
+.border-amber-200 { border-color: #fde68a; }
+
+.divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+.divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #f1f5f9; }
+.divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #e2e8f0; }
+
+/* Border Radius */
+.rounded { border-radius: 0.25rem; }
+.rounded-md { border-radius: 0.375rem; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.rounded-2xl { border-radius: 1rem; }
+.rounded-full { border-radius: 9999px; }
+
+/* Shadows & Effects */
+.shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04); }
+.shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.06); }
+.shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
+.shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+.shadow-indigo-100 { box-shadow: 0 4px 10px -1px rgba(224, 231, 255, 0.9); }
+
+.opacity-0 { opacity: 0; }
+.opacity-75 { opacity: 0.75; }
+.backdrop-blur-xs { backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+.backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+
+/* Overflow & Interaction */
+.overflow-hidden { overflow: hidden; }
+.overflow-x-auto { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.overflow-y-auto { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.cursor-pointer { cursor: pointer; }
+.cursor-default { cursor: default; }
+.pointer-events-none { pointer-events: none; }
+.pointer-events-auto { pointer-events: auto; }
+.outline-none { outline: 2px solid transparent; outline-offset: 2px; }
+
+/* Transitions & Transform */
+.transition-colors { transition-property: color, background-color, border-color; transition-duration: 150ms; }
+.transition-all { transition-property: all; transition-duration: 150ms; }
+.duration-200 { transition-duration: 200ms; }
+.transform { transform: translateZ(0); }
+.translate-y-2 { transform: translateY(0.5rem); }
+
+/* Hover & Focus States */
+.hover\:bg-slate-50:hover { background-color: #f8fafc; }
+.hover\:bg-slate-50\/80:hover { background-color: rgba(248, 250, 252, 0.8); }
+.hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+.hover\:bg-slate-200:hover { background-color: #e2e8f0; }
+.hover\:bg-slate-700:hover { background-color: #334155; }
+.hover\:bg-slate-900:hover { background-color: #0f172a; }
+.hover\:bg-indigo-50:hover { background-color: #eef2ff; }
+.hover\:bg-indigo-100:hover { background-color: #e0e7ff; }
+.hover\:bg-indigo-700:hover { background-color: #4338ca; }
+.hover\:bg-emerald-100:hover { background-color: #d1fae5; }
+.hover\:bg-emerald-700:hover { background-color: #047857; }
+.hover\:bg-rose-50:hover { background-color: #fff1f2; }
+.hover\:bg-rose-100:hover { background-color: #ffe4e6; }
+.hover\:bg-rose-700:hover { background-color: #be123c; }
+
+.hover\:text-slate-600:hover { color: #475569; }
+.hover\:text-slate-700:hover { color: #334155; }
+.hover\:text-slate-800:hover { color: #1e293b; }
+.hover\:text-slate-900:hover { color: #0f172a; }
+.hover\:text-indigo-800:hover { color: #3730a3; }
+.hover\:text-rose-700:hover { color: #be123c; }
+.hover\:text-rose-800:hover { color: #9f1239; }
+.hover\:border-slate-300:hover { border-color: #cbd5e1; }
+
+.focus\:ring-1:focus { outline: none; box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.35); border-color: #6366f1; }
+
+/* Mobil Başlık İyileştirmesi */
+header .h-16 { padding-top: 0.6rem; padding-bottom: 0.6rem; flex-wrap: wrap; gap: 0.5rem; }
+
+/* Responsive: sm (>= 640px) */
+@media (min-width: 640px) {
+  .sm\:inline { display: inline; }
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:items-center { align-items: center; }
+  .sm\:justify-between { justify-content: space-between; }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  .sm\:space-x-3 > :not([hidden]) ~ :not([hidden]) { margin-left: 0.75rem; }
+  .sm\:space-x-4 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; }
+}
+
+/* Responsive: md (>= 768px) */
+@media (min-width: 768px) {
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Responsive: lg (>= 1024px) */
+@media (min-width: 1024px) {
+  .lg\:flex-row { flex-direction: row; }
+  .lg\:items-center { align-items: center; }
+  .lg\:justify-between { justify-content: space-between; }
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lg\:col-span-2 { grid-column: span 2 / span 2; }
+  .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+}
+
+/* Gömülü SVG Grafik Yardımcıları */
+.chart-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem 1rem; margin-top: 0.5rem; font-size: 11px; color: #475569; }
+.chart-legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
+.chart-legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+</style>
+</head>
+<body data-role="sakin" class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+  <!-- ÜST BAŞLIK & NAVİGASYON -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo & Başlık -->
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-100 font-bold text-lg">
+            🏢
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 id="header-apt-name" class="font-bold text-slate-900 text-lg leading-tight">Apartman Yönetimi</h1>
+              <span id="header-year-badge" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">2026</span>
+              <span id="role-badge" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 text-slate-600 border border-slate-300">👁️ SAKİN GÖRÜNÜMÜ</span>
+            </div>
+            <!-- Ziyaretçi İstatistikleri -->
+            <div class="flex items-center gap-3 text-[11px] text-slate-500 mt-0.5">
+              <span class="flex items-center gap-1.5" title="Şu an panele bakan kişi sayısı">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <strong id="stat-active" class="text-slate-700">1</strong> Aktif
+              </span>
+              <span class="text-slate-300">|</span>
+              <span class="flex items-center gap-1" title="Toplam panele giriş sayısı">
+                👁️ <strong id="stat-total" class="text-slate-700">0</strong> Toplam Ziyaret
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hızlı Eylem Butonları -->
+        <div class="flex items-center space-x-2 sm:space-x-3">
+          <button id="btn-toggle-login" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 text-white hover:bg-slate-700 transition-colors shadow-sm">
+            🔑 Yönetici Girişi
+          </button>
+          
+          <!-- Sadece Yöneticinin Göreceği Butonlar -->
+          <button id="btn-quick-expense" class="admin-only inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            <span class="hidden sm:inline">Yeni Gider</span>
+          </button>
+          <button id="btn-quick-payment" class="admin-only inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span class="hidden sm:inline">Aidat Al</span>
+          </button>
+
+          <!-- Dışa Aktar Modalı Açma Butonu (Herkes görebilir) -->
+          <button id="btn-export-modal" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200 transition-colors" title="Dışa Aktar / Yazdır">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sekme Menüsü -->
+      <nav class="flex space-x-1 sm:space-x-4 border-t border-slate-100 pt-1 overflow-x-auto custom-scroll" aria-label="Tabs">
+        <button id="tab-btn-dashboard" class="tab-button border-b-2 border-indigo-600 text-indigo-600 px-3 py-2 text-xs sm:text-sm font-medium whitespace-nowrap">
+          📊 Genel Bakış & Kasa
+        </button>
+        <button id="tab-btn-dues" class="tab-button border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 px-3 py-2 text-xs sm:text-sm font-medium whitespace-nowrap">
+          🏢 Aidat Çizelgesi
+        </button>
+        <button id="tab-btn-expenses" class="tab-button border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 px-3 py-2 text-xs sm:text-sm font-medium whitespace-nowrap">
+          💸 Gider Pusulası
+        </button>
+        <button id="tab-btn-units" class="tab-button border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 px-3 py-2 text-xs sm:text-sm font-medium whitespace-nowrap">
+          👥 Daireler & Borçlular
+        </button>
+        <button id="tab-btn-settings" class="tab-button border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 px-3 py-2 text-xs sm:text-sm font-medium whitespace-nowrap">
+          ⚙️ Ayarlar & Veri
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ANA İÇERİK ALANI -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- 1. SEKME: GENEL BAKIŞ & KASA -->
+    <section id="view-dashboard" class="space-y-6">
+      <!-- KPI Özet Kartları -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Mevcut Kasa Bakiyesi</p>
+            <p id="kpi-kasa" class="text-2xl font-bold text-slate-900 mt-1">0 ₺</p>
+            <span id="kpi-kasa-badge" class="inline-flex items-center text-xs px-2 py-0.5 rounded-full mt-2 font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">Kasa Artıda</span>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl font-bold">💰</div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Toplam Tahsilat (Aidat)</p>
+            <p id="kpi-gelir" class="text-2xl font-bold text-emerald-600 mt-1">0 ₺</p>
+            <p id="kpi-gelir-sub" class="text-xs text-slate-400 mt-2">Yıl boyunca toplanan</p>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-bold">📈</div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Toplam Giderler</p>
+            <p id="kpi-gider" class="text-2xl font-bold text-rose-600 mt-1">0 ₺</p>
+            <p id="kpi-gider-sub" class="text-xs text-slate-400 mt-2">Yapılan harcamalar</p>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl font-bold">📉</div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-500">Tahsilat Oranı</p>
+            <p id="kpi-oran" class="text-2xl font-bold text-slate-900 mt-1">%0</p>
+            <p id="kpi-borc-sub" class="text-xs text-amber-600 font-medium mt-2">Bekleyen Borç: 0 ₺</p>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl font-bold">🎯</div>
+        </div>
+      </div>
+
+      <!-- Grafikler Alanı -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs lg:col-span-2">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-bold text-slate-900 text-base">Aylık Gelir vs. Gider Karşılaştırması</h2>
+              <p class="text-xs text-slate-500">Aylara göre toplanan aidat ve harcanan giderler</p>
+            </div>
+            <span class="text-xs font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">2026 Dönemi</span>
+          </div>
+          <div id="cashflowChartContainer" class="w-full"></div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-bold text-slate-900 text-base">Gider Dağılımı</h2>
+              <p class="text-xs text-slate-500">Harcama kalemlerinin payı</p>
+            </div>
+          </div>
+          <div id="categoryChartContainer" class="w-full"></div>
+        </div>
+      </div>
+
+      <!-- Aylık Kasa Akış Çizelgesi Tablosu -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-slate-900 text-base">Aylık Kasa Durumu & Net Akış</h2>
+            <p class="text-xs text-slate-500">Excel'deki Kasa tablosunun kümülatif bakiye özeti</p>
+          </div>
+          <span class="text-xs text-slate-400">Devir: <strong id="lbl-opening-balance" class="text-slate-700">0 ₺</strong></span>
+        </div>
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 text-slate-600 font-semibold uppercase text-[11px] border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">Dönem / Ay</th>
+                <th class="py-3 px-4 text-right">Tahsil Edilen Aidat</th>
+                <th class="py-3 px-4 text-right">Toplam Gider</th>
+                <th class="py-3 px-4 text-right">Aylık Net Fark</th>
+                <th class="py-3 px-4 text-right">Dönem Sonu Kasa</th>
+                <th class="py-3 px-4 text-center">Durum</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-monthly-cashflow" class="divide-y divide-slate-100">
+              <!-- JS ile doldurulacak -->
+            </tbody>
+            <tfoot class="bg-slate-50 font-bold border-t-2 border-slate-300">
+              <tr id="tbl-monthly-cashflow-total">
+                <!-- JS ile toplamlar -->
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SEKME: AİDAT ÇİZELGESİ (MATRİS) -->
+    <section id="view-dues" class="hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="font-bold text-slate-900 text-lg">Apartman Aidat Çizelgesi</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Yönetici hücrelere tıklayarak ödeme durumunu anında değiştirebilir.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Sadece Yöneticinin Göreceği Toplu İşlem -->
+            <div class="admin-only flex gap-2 border-r border-slate-200 pr-2">
+              <select id="sel-bulk-month" class="text-xs bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 focus:ring-1 focus:ring-indigo-500"></select>
+              <button id="btn-bulk-pay" class="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium rounded-lg border border-indigo-200 transition-colors">
+                Bu Ayı Herkese Ödendi Yap
+              </button>
+            </div>
+            <!-- Herkesin Görebileceği Filtre -->
+            <button id="btn-filter-unpaid" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition-colors">
+              Sadece Borçluları Göster
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 py-3 text-xs text-slate-600 border-b border-slate-100">
+          <span class="font-semibold text-slate-700">Lejant:</span>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <span>Tam Ödendi (750 ₺)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span>Kısmi Ödeme</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-slate-200 border border-slate-300"></span>
+            <span>Ödenmedi (0 ₺)</span>
+          </div>
+          <span class="text-slate-400 text-[11px] ml-auto admin-only">İpucu: Bir hücreye tıklayarak ödeme girebilirsiniz.</span>
+        </div>
+
+        <div class="overflow-x-auto custom-scroll mt-4">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead class="bg-slate-100 text-slate-700 font-bold uppercase text-[11px] sticky top-0">
+              <tr id="matrix-header-row">
+                <!-- JS -->
+              </tr>
+            </thead>
+            <tbody id="matrix-body" class="divide-y divide-slate-200">
+              <!-- JS -->
+            </tbody>
+            <tfoot class="bg-slate-100 font-bold border-t-2 border-slate-300">
+              <tr id="matrix-footer-row">
+                <!-- JS -->
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SEKME: GİDER PUSULASI -->
+    <section id="view-expenses" class="hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="font-bold text-slate-900 text-lg">Gider Pusulası & Harcamalar</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Asansör, temizlik, ortak aydınlatma ve diğer apartman harcamaları</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-slate-100 p-1 rounded-xl flex items-center text-xs font-medium">
+              <button id="btn-expense-view-matrix" class="px-3 py-1.5 rounded-lg bg-white shadow-xs text-slate-800">
+                Kategori Matrisi
+              </button>
+              <button id="btn-expense-view-list" class="px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-800">
+                Detaylı Liste
+              </button>
+            </div>
+            <!-- Yöneticiye Özel -->
+            <button id="btn-add-expense-modal" class="admin-only px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium rounded-xl shadow-xs transition-colors flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+              <span>Yeni Gider Ekle</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="expense-container-matrix" class="overflow-x-auto custom-scroll mt-4">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead class="bg-slate-100 text-slate-700 font-bold uppercase text-[11px]">
+              <tr id="expense-matrix-header"></tr>
+            </thead>
+            <tbody id="expense-matrix-body" class="divide-y divide-slate-200"></tbody>
+            <tfoot class="bg-slate-100 font-bold border-t-2 border-slate-300">
+              <tr id="expense-matrix-footer"></tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div id="expense-container-list" class="hidden mt-4 space-y-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="sel-filter-expense-month" class="text-xs bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5"></select>
+            <select id="sel-filter-expense-cat" class="text-xs bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5"></select>
+            <span id="lbl-expense-count" class="text-xs text-slate-400 ml-auto">0 kayıt</span>
+          </div>
+
+          <div class="overflow-x-auto custom-scroll">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-slate-50 text-slate-600 font-semibold uppercase text-[11px] border-b border-slate-200">
+                <tr>
+                  <th class="py-3 px-3">Dönem / Ay</th>
+                  <th class="py-3 px-3">Kategori</th>
+                  <th class="py-3 px-3">Açıklama / Fatura</th>
+                  <th class="py-3 px-3 text-right">Tutar (₺)</th>
+                  <th class="py-3 px-3 text-center admin-only">İşlem</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-expense-list-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SEKME: DAİRELER & SAKİNLER & BORÇLULAR -->
+    <section id="view-units" class="hidden space-y-6">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="font-bold text-slate-900 text-lg">Daire Bilgileri & Borç Durumu</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Daire maliklerini ve hesap ekstrelerini görüntüleyin.</p>
+          </div>
+          <!-- Yöneticiye Özel -->
+          <button id="btn-add-unit-modal" class="admin-only px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium rounded-xl shadow-xs transition-colors flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            <span>Yeni Daire Ekle</span>
+          </button>
+        </div>
+        <div id="units-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4"></div>
+      </div>
+    </section>
+
+    <!-- 5. SEKME: AYARLAR & VERİ YÖNETİMİ -->
+    <section id="view-settings" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Sol Kolon -->
+        <div class="space-y-6">
+            <!-- Genel Parametreler -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
+              <h2 class="font-bold text-slate-900 text-base border-b border-slate-100 pb-3">Apartman Genel Bilgileri</h2>
+              <div>
+                <label for="inp-set-aptname" class="block text-xs font-medium text-slate-700 mb-1">Apartman / Bina Adı</label>
+                <input type="text" id="inp-set-aptname" class="admin-disabled w-full text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500">
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="inp-set-year" class="block text-xs font-medium text-slate-700 mb-1">Çalışma Yılı</label>
+                  <input type="number" id="inp-set-year" class="admin-disabled w-full text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500">
+                </div>
+                <div>
+                  <label for="inp-set-defaultdue" class="block text-xs font-medium text-slate-700 mb-1">Standart Aylık Aidat (₺)</label>
+                  <input type="number" id="inp-set-defaultdue" class="admin-disabled w-full text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500">
+                </div>
+              </div>
+              <div>
+                <label for="inp-set-openingbalance" class="block text-xs font-medium text-slate-700 mb-1">Devreden Kasa Bakiyesi (₺)</label>
+                <input type="number" id="inp-set-openingbalance" class="admin-disabled w-full text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500">
+                <p class="text-[11px] text-slate-400 mt-1">Ocak ayı başı itibarıyla kasada bulunan nakit tutar.</p>
+              </div>
+              <button id="btn-save-settings" class="admin-only w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-medium rounded-xl shadow-xs transition-colors">
+                Ayarları Kaydet
+              </button>
+            </div>
+
+            <!-- Yönetici Şifre Değiştirme (Sadece Yöneticide Görünür) -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4 admin-only">
+              <h2 class="font-bold text-slate-900 text-base border-b border-slate-100 pb-3">🛡️ Güvenlik Ayarları (Şifre Değiştir)</h2>
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-xs font-medium text-slate-700 mb-1">Mevcut Şifre</label>
+                  <input type="password" id="inp-old-pass" placeholder="Şu anki şifreniz" class="w-full text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Yeni Şifre</label>
+                    <input type="password" id="inp-new-pass" placeholder="Yeni şifreniz" class="w-full text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Yeni Şifre (Tekrar)</label>
+                    <input type="password" id="inp-new-pass-confirm" placeholder="Tekrar girin" class="w-full text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500">
+                  </div>
+                </div>
+                <button id="btn-change-password" class="w-full py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-medium rounded-lg shadow-xs transition-colors">
+                    Şifreyi Güncelle
+                </button>
+              </div>
+            </div>
+        </div>
+
+        <!-- Sağ Kolon -->
+        <!-- Veri Yedekleme, Dışa Aktarma & Sıfırlama -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5 h-fit">
+          <h2 class="font-bold text-slate-900 text-base border-b border-slate-100 pb-3">Veri Yedekleme & Aktarım</h2>
+
+          <div class="space-y-3">
+            <p class="text-xs text-slate-600">Verileriniz tarayıcınızın yerel hafızasında (LocalStorage) güvenle saklanır. Başka bilgisayarlara taşımak için yedek alabilirsiniz.</p>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button id="btn-download-backup" class="flex-1 py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-medium rounded-xl border border-slate-200 flex items-center justify-center gap-1.5 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <span>Yedeği İndir (JSON)</span>
+              </button>
+              <!-- Yedek Yükleme sadece yöneticiye açık -->
+              <label for="inp-upload-backup" class="admin-only flex-1 py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-medium rounded-xl border border-slate-200 flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                <span>Yedek Yükle (JSON)</span>
+                <input type="file" id="inp-upload-backup" accept=".json" class="hidden">
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 space-y-3">
+            <h3 class="text-xs font-semibold text-slate-800 uppercase tracking-wide">Excel / CSV İndir</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-export-dues-csv" class="py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-medium rounded-lg border border-emerald-200 transition-colors">
+                📊 Aidat Çizelgesi (CSV)
+              </button>
+              <button id="btn-export-expenses-csv" class="py-2 px-3 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-medium rounded-lg border border-rose-200 transition-colors">
+                💸 Gider Pusulası (CSV)
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 admin-only">
+            <h3 class="text-xs font-semibold text-rose-700 uppercase tracking-wide mb-1">Fabrika / Excel Verilerine Sıfırla</h3>
+            <p class="text-xs text-slate-500 mb-3">Tüm değişiklikleri iptal edip yüklediğiniz orijinal Excel verilerine (2026 Apartman.xlsx) geri döner.</p>
+            <button id="btn-reset-initial" class="px-4 py-2 bg-white hover:bg-rose-50 text-rose-600 text-xs font-medium rounded-xl border border-rose-300 transition-colors">
+              Excel Verilerini Tekrar Yükle
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================= MODALLAR ======================= -->
+
+  <!-- 0. YÖNETİCİ GİRİŞ MODALI (YENİ EKLENEN) -->
+  <div id="modal-login" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-sm p-6 shadow-2xl space-y-4">
+        <h3 class="font-bold text-slate-900 text-lg border-b border-slate-100 pb-2">Yönetici Girişi</h3>
+        <p class="text-xs text-slate-500">Düzenleme, ekleme ve veri silme işlemleri için yönetici yetkisi gereklidir.</p>
+        <input type="password" id="inp-login-pass" placeholder="Yönetici Şifrenizi Girin" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500 outline-none text-center tracking-widest text-lg">
+        <div class="flex gap-2 justify-end pt-2 border-t border-slate-100 mt-2">
+            <button id="btn-close-login" class="px-4 py-2 text-xs font-medium bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200">İptal</button>
+            <button id="btn-confirm-login" class="px-4 py-2 text-xs font-medium bg-indigo-600 text-white rounded-lg shadow-sm hover:bg-indigo-700">Giriş Yap</button>
+        </div>
+    </div>
+  </div>
+
+  <!-- 1. HIZLI AİDAT AL / DÜZENLE MODALI (SADECE YÖNETİCİ) -->
+  <div id="modal-payment" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs hidden items-center justify-center p-4 admin-only">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-bold text-slate-900 text-base">Aidat Tahsilatı / Düzenleme</h3>
+        <button id="btn-close-modal-payment" class="text-slate-400 hover:text-slate-600 p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Daire</label>
+          <select id="sel-modal-pay-unit" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500"></select>
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Dönem / Ay</label>
+          <select id="sel-modal-pay-month" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500"></select>
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Ödenen Tutar (₺)</label>
+          <input type="number" id="inp-modal-pay-amount" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500" value="750">
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button id="btn-quick-full-pay" class="flex-1 py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-lg text-xs font-medium border border-emerald-200">Tam Ödendi (750 ₺)</button>
+          <button id="btn-quick-zero-pay" class="flex-1 py-1.5 bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg text-xs font-medium border border-slate-200">Ödenmedi (0 ₺)</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+        <button id="btn-cancel-modal-payment" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Vazgeç</button>
+        <button id="btn-save-modal-payment" class="px-4 py-2 text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-xs">Tahsilatı Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. GİDER EKLE / DÜZENLE MODALI (SADECE YÖNETİCİ) -->
+  <div id="modal-expense" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs hidden items-center justify-center p-4 admin-only">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="modal-expense-title" class="font-bold text-slate-900 text-base">Yeni Gider Ekle</h3>
+        <button id="btn-close-modal-expense" class="text-slate-400 hover:text-slate-600 p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <input type="hidden" id="inp-modal-exp-id">
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div><label class="block font-medium text-slate-700 mb-1">Dönem / Ay</label><select id="sel-modal-exp-month" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500"></select></div>
+        <div><label class="block font-medium text-slate-700 mb-1">Gider Kategorisi</label><select id="sel-modal-exp-cat" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500"></select></div>
+        <div><label class="block font-medium text-slate-700 mb-1">Tutar (₺)</label><input type="number" id="inp-modal-exp-amount" placeholder="0" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500"></div>
+        <div><label class="block font-medium text-slate-700 mb-1">Açıklama / Fatura Bilgisi</label><input type="text" id="inp-modal-exp-desc" placeholder="Örn: Merdiven temizlik malzemesi" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500"></div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+        <button id="btn-cancel-modal-expense" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Vazgeç</button>
+        <button id="btn-save-modal-expense" class="px-4 py-2 text-xs font-medium bg-rose-600 hover:bg-rose-700 text-white rounded-lg shadow-xs">Gideri Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. DAİRE EKLE / DÜZENLE MODALI (SADECE YÖNETİCİ) -->
+  <div id="modal-unit" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs hidden items-center justify-center p-4 admin-only">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="modal-unit-title" class="font-bold text-slate-900 text-base">Daire Bilgisi</h3>
+        <button id="btn-close-modal-unit" class="text-slate-400 hover:text-slate-600 p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <input type="hidden" id="inp-modal-unit-id">
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div><label class="block font-medium text-slate-700 mb-1">Daire Tanımı / No</label><input type="text" id="inp-modal-unit-name" placeholder="Örn: Daire 11" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500"></div>
+        <div><label class="block font-medium text-slate-700 mb-1">Sakin / Kat Maliki Adı</label><input type="text" id="inp-modal-unit-resident" placeholder="Örn: Ahmet Yılmaz" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500"></div>
+        <div><label class="block font-medium text-slate-700 mb-1">İletişim / Notlar</label><input type="text" id="inp-modal-unit-notes" placeholder="Telefon no, kiracı vb." class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 focus:ring-1 focus:ring-indigo-500"></div>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+        <button id="btn-cancel-modal-unit" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Vazgeç</button>
+        <button id="btn-save-modal-unit" class="px-4 py-2 text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-xs">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. DAİRE HESAP EKSTRESİ (HERKES GÖREBİLİR) -->
+  <div id="modal-receipt" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-100 space-y-4 max-h-[90vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 no-print">
+        <h3 class="font-bold text-slate-900 text-base">Daire Hesap Ekstresi & Aidat Bildirimi</h3>
+        <button id="btn-close-modal-receipt" class="text-slate-400 hover:text-slate-600 p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div id="printable-area" class="p-4 bg-white rounded-xl border border-slate-200 space-y-4 text-xs sm:text-sm">
+        <div class="text-center border-b border-slate-200 pb-3"><h2 id="receipt-apt-title" class="font-bold text-lg text-slate-900">Apartman Yönetimi</h2><p class="text-xs text-slate-500"><span id="receipt-year">2026</span> Yılı Aidat Durumu</p></div>
+        <div class="flex justify-between items-center text-xs bg-slate-50 p-3 rounded-lg border border-slate-100">
+          <div><p class="text-slate-500">Daire:</p><p id="receipt-unit-name" class="font-bold text-slate-900 text-sm"></p><p id="receipt-resident-name" class="text-slate-600"></p></div>
+          <div class="text-right"><p class="text-slate-500">Tarih:</p><p id="receipt-date" class="font-medium text-slate-800"></p><p id="receipt-status-badge" class="inline-block mt-1 px-2 py-0.5 rounded text-[11px] font-semibold"></p></div>
+        </div>
+        <table class="w-full text-xs text-left border-collapse">
+          <thead class="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200"><tr><th class="py-2 px-3">Ay</th><th class="py-2 px-3 text-right">Tahakkuk</th><th class="py-2 px-3 text-right">Ödenen</th><th class="py-2 px-3 text-right">Kalan</th></tr></thead>
+          <tbody id="receipt-table-body" class="divide-y divide-slate-100"></tbody>
+          <tfoot class="bg-slate-50 font-bold border-t-2 border-slate-300"><tr><td class="py-2 px-3">TOPLAM</td><td id="receipt-tot-due" class="py-2 px-3 text-right">0 ₺</td><td id="receipt-tot-paid" class="py-2 px-3 text-right text-emerald-600">0 ₺</td><td id="receipt-tot-balance" class="py-2 px-3 text-right text-rose-600">0 ₺</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 no-print">
+        <button id="btn-copy-receipt" class="px-3.5 py-2 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg><span>Kopyala</span></button>
+        <button id="btn-print-receipt" class="px-4 py-2 text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-xs transition-colors flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg><span>Yazdır</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. DIŞA AKTARMA MODALI (HERKES GÖREBİLİR - EKSİKLER GİDERİLDİ) -->
+  <div id="modal-export" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-bold text-slate-900 text-base">Rapor ve Veri İndirme</h3>
+        <button id="btn-close-modal-export" class="text-slate-400 hover:text-slate-600 p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="space-y-2.5">
+        <button id="btn-exp-dues" class="w-full py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-medium rounded-xl border border-slate-200 flex items-center justify-between transition-colors">
+          <span>🏢 Aidat Matrisi (CSV)</span><span class="text-slate-400">İndir &rarr;</span>
+        </button>
+        <button id="btn-exp-expenses" class="w-full py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-medium rounded-xl border border-slate-200 flex items-center justify-between transition-colors">
+          <span>💸 Gider Pusulası (CSV)</span><span class="text-slate-400">İndir &rarr;</span>
+        </button>
+        <button id="btn-exp-cashflow" class="w-full py-2.5 px-3 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-medium rounded-xl border border-slate-200 flex items-center justify-between transition-colors">
+          <span>📊 Aylık Kasa Raporu (CSV)</span><span class="text-slate-400">İndir &rarr;</span>
+        </button>
+        <!-- JSON yedeği indir butonunu isteyen sakin de alabilir -->
+        <button id="btn-exp-all-json" class="w-full py-2.5 px-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-medium rounded-xl border border-indigo-200 flex items-center justify-between transition-colors">
+          <span>💾 Tam Veri Yedeği (JSON)</span><span class="text-indigo-400">İndir &rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. ONAY MODALI (SADECE YÖNETİCİ) -->
+  <div id="modal-confirm" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs hidden items-center justify-center p-4 admin-only">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 space-y-4">
+      <div class="w-12 h-12 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto text-xl">⚠️</div>
+      <div class="text-center">
+        <h3 id="confirm-title" class="font-bold text-slate-900 text-base">Emin misiniz?</h3>
+        <p id="confirm-desc" class="text-xs text-slate-500 mt-1">Bu işlemi geri alamayabilirsiniz.</p>
+      </div>
+      <div class="flex items-center gap-2 pt-2">
+        <button id="btn-confirm-cancel" class="flex-1 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Vazgeç</button>
+        <button id="btn-confirm-ok" class="flex-1 py-2 text-xs font-medium bg-rose-600 hover:bg-rose-700 text-white rounded-lg shadow-xs">Onayla</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST BİLDİRİMİ -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+  <!-- JAVASCRIPT UYGULAMA KODU -->
+  <script>
+    // --- BAŞLANGIÇ VERİLERİ (Sizin gönderdiğiniz orijinal tam veri seti) ---
+    const DEFAULT_DATA = {
+      settings: {
+        apartmentName: "Apartman Yönetimi",
+        year: 2026,
+        defaultDue: 750,
+        openingBalance: 0,
+        adminPassword: "1234" // Varsayılan Yönetici Şifresi
+      },
+      months: ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
+      apartments: [
+        { id: 1, name: "DAİRE:1", resident: "Kat Maliki 1", notes: "" }, { id: 2, name: "DAİRE:2", resident: "Kat Maliki 2", notes: "" },
+        { id: 3, name: "DAİRE:3", resident: "Kat Maliki 3", notes: "" }, { id: 4, name: "DAİRE:4", resident: "Kat Maliki 4", notes: "" },
+        { id: 5, name: "DAİRE:5", resident: "Kat Maliki 5", notes: "" }, { id: 6, name: "DAİRE:6", resident: "Kat Maliki 6", notes: "" },
+        { id: 7, name: "DAİRE:7", resident: "Kat Maliki 7", notes: "" }, { id: 8, name: "DAİRE:8", resident: "Kat Maliki 8", notes: "" },
+        { id: 9, name: "DAİRE:9", resident: "Kat Maliki 9", notes: "" }, { id: 10, name: "DAİRE:10", resident: "Kat Maliki 10", notes: "" }
+      ],
+      payments: {
+        "1_Şubat": 750, "1_Mart": 750, "1_Nisan": 750, "1_Mayıs": 0, "1_Haziran": 750, "1_Temmuz": 750, "1_Ağustos": 750, "1_Eylül": 750,
+        "2_Şubat": 750, "2_Mart": 750, "2_Nisan": 750, "2_Mayıs": 0, "2_Haziran": 750, "2_Temmuz": 750, "2_Ağustos": 750, "2_Eylül": 750,
+        "3_Şubat": 750, "3_Mart": 750, "3_Nisan": 750, "3_Mayıs": 0, "3_Haziran": 750, "3_Temmuz": 750, "3_Ağustos": 750, "3_Eylül": 750,
+        "4_Şubat": 0, "4_Mart": 0, "4_Nisan": 0, "4_Mayıs": 0, "4_Haziran": 0, "4_Temmuz": 0, "4_Ağustos": 0, "4_Eylül": 0,
+        "5_Şubat": 750, "5_Mart": 750, "5_Nisan": 750, "5_Mayıs": 0, "5_Haziran": 750, "5_Temmuz": 750, "5_Ağustos": 750, "5_Eylül": 750,
+        "6_Şubat": 750, "6_Mart": 750, "6_Nisan": 750, "6_Mayıs": 0, "6_Haziran": 750, "6_Temmuz": 750, "6_Ağustos": 750, "6_Eylül": 750,
+        "7_Şubat": 0, "7_Mart": 0, "7_Nisan": 0, "7_Mayıs": 0, "7_Haziran": 750, "7_Temmuz": 750, "7_Ağustos": 750, "7_Eylül": 750,
+        "8_Şubat": 750, "8_Mart": 750, "8_Nisan": 750, "8_Mayıs": 0, "8_Haziran": 750, "8_Temmuz": 750, "8_Ağustos": 750, "8_Eylül": 750,
+        "9_Şubat": 750, "9_Mart": 750, "9_Nisan": 750, "9_Mayıs": 0, "9_Haziran": 750, "9_Temmuz": 750, "9_Ağustos": 750, "9_Eylül": 750,
+        "10_Şubat": 0, "10_Mart": 750, "10_Nisan": 750, "10_Mayıs": 0, "10_Haziran": 750, "10_Temmuz": 0, "10_Ağustos": 0, "10_Eylül": 0
+      },
+      categories: ["Temizlik Malzemesi", "Asansör Elektrik/Gider", "Asansör Bakım", "Merdiven Temizliği", "Merdiven Otomatiği", "Diğer"],
+      expenses: [
+        { id: "exp_1", category: "Temizlik Malzemesi", month: "Mart", amount: 200, description: "Temizlik malzemeleri alımı" },
+        { id: "exp_2", category: "Temizlik Malzemesi", month: "Nisan", amount: 200, description: "Deterjan ve bez alımı" },
+        { id: "exp_3", category: "Temizlik Malzemesi", month: "Haziran", amount: 500, description: "Toplu temizlik kimyasalları" },
+        { id: "exp_4", category: "Temizlik Malzemesi", month: "Ağustos", amount: 500, description: "Yaz dönemi temizlik malzemesi" },
+        { id: "exp_5", category: "Asansör Elektrik/Gider", month: "Şubat", amount: 310, description: "Asansör elektrik faturası" },
+        { id: "exp_6", category: "Asansör Elektrik/Gider", month: "Mart", amount: 215, description: "Asansör elektrik faturası" },
+        { id: "exp_7", category: "Asansör Elektrik/Gider", month: "Nisan", amount: 225, description: "Asansör elektrik faturası" },
+        { id: "exp_8", category: "Asansör Elektrik/Gider", month: "Mayıs", amount: 225, description: "Asansör elektrik faturası" },
+        { id: "exp_9", category: "Asansör Elektrik/Gider", month: "Haziran", amount: 230, description: "Asansör elektrik faturası" },
+        { id: "exp_10", category: "Asansör Elektrik/Gider", month: "Temmuz", amount: 250, description: "Asansör elektrik faturası" },
+        { id: "exp_11", category: "Asansör Elektrik/Gider", month: "Ağustos", amount: 245, description: "Asansör elektrik faturası" },
+        { id: "exp_12", category: "Asansör Elektrik/Gider", month: "Eylül", amount: 267, description: "Asansör elektrik faturası" },
+        { id: "exp_13", category: "Asansör Bakım", month: "Şubat", amount: 1500, description: "Aylık periyodik asansör bakımı" },
+        { id: "exp_14", category: "Asansör Bakım", month: "Mart", amount: 1500, description: "Aylık periyodik asansör bakımı" },
+        { id: "exp_15", category: "Asansör Bakım", month: "Nisan", amount: 1500, description: "Aylık periyodik asansör bakımı" },
+        { id: "exp_16", category: "Asansör Bakım", month: "Mayıs", amount: 1500, description: "Aylık periyodik asansör bakımı" },
+        { id: "exp_17", category: "Asansör Bakım", month: "Haziran", amount: 1500, description: "Aylık periyodik asansör bakımı" },
+        { id: "exp_18", category: "Asansör Bakım", month: "Temmuz", amount: 1500, description: "Aylık periyodik asansör bakımı" },
+        { id: "exp_19", category: "Asansör Bakım", month: "Ağustos", amount: 1500, description: "Aylık periyodik asansör bakımı" },
+        { id: "exp_20", category: "Asansör Bakım", month: "Eylül", amount: 1500, description: "Aylık periyodik asansör bakımı" },
+        { id: "exp_21", category: "Merdiven Temizliği", month: "Şubat", amount: 2000, description: "Bina merdiven temizlik ücreti" },
+        { id: "exp_22", category: "Merdiven Temizliği", month: "Mart", amount: 2000, description: "Bina merdiven temizlik ücreti" },
+        { id: "exp_23", category: "Merdiven Temizliği", month: "Nisan", amount: 2000, description: "Bina merdiven temizlik ücreti" },
+        { id: "exp_24", category: "Merdiven Temizliği", month: "Mayıs", amount: 1500, description: "Bina merdiven temizlik ücreti" },
+        { id: "exp_25", category: "Merdiven Temizliği", month: "Haziran", amount: 3500, description: "Merdiven temizlik ve cilalama" },
+        { id: "exp_26", category: "Merdiven Temizliği", month: "Temmuz", amount: 3500, description: "Merdiven temizlik ve bakım" },
+        { id: "exp_27", category: "Merdiven Temizliği", month: "Ağustos", amount: 3500, description: "Merdiven temizlik ve bakım" },
+        { id: "exp_28", category: "Merdiven Temizliği", month: "Eylül", amount: 3500, description: "Merdiven temizlik ve bakım" },
+        { id: "exp_29", category: "Merdiven Otomatiği", month: "Şubat", amount: 120, description: "Ortak aydınlatma elektrik faturası" },
+        { id: "exp_30", category: "Merdiven Otomatiği", month: "Mart", amount: 145, description: "Ortak aydınlatma elektrik faturası" },
+        { id: "exp_31", category: "Merdiven Otomatiği", month: "Nisan", amount: 180, description: "Ortak aydınlatma elektrik faturası" },
+        { id: "exp_32", category: "Merdiven Otomatiği", month: "Mayıs", amount: 185, description: "Ortak aydınlatma elektrik faturası" },
+        { id: "exp_33", category: "Merdiven Otomatiği", month: "Haziran", amount: 165, description: "Ortak aydınlatma elektrik faturası" },
+        { id: "exp_34", category: "Merdiven Otomatiği", month: "Temmuz", amount: 185, description: "Ortak aydınlatma elektrik faturası" },
+        { id: "exp_35", category: "Merdiven Otomatiği", month: "Ağustos", amount: 175, description: "Ortak aydınlatma elektrik faturası" },
+        { id: "exp_36", category: "Merdiven Otomatiği", month: "Eylül", amount: 175, description: "Ortak aydınlatma elektrik faturası" },
+        { id: "exp_37", category: "Diğer", month: "Eylül", amount: 3850, description: "Çatı oluk onarımı ve hidrofor bakımı" }
+      ]
+    };
+
+    // --- UYGULAMA DURUMU VE ZİYARETÇİ İSTATİSTİKLERİ ---
+    let appState = null;
+    let currentRole = "sakin"; // Başlangıçta herkes "Sakin / İzleyici" modunda
+
+    function updateVisitorStats() {
+        let totalViews = parseInt(localStorage.getItem('apt_total_views') || '142');
+        totalViews++;
+        localStorage.setItem('apt_total_views', totalViews);
+        document.getElementById('stat-total').textContent = totalViews;
+        
+        // Aktif ziyaretçi simülasyonu (Canlı hissi vermesi için 1 ile 4 arası değişir)
+        const activeSimulated = Math.floor(Math.random() * 4) + 1; 
+        document.getElementById('stat-active').textContent = activeSimulated;
+    }
+
+    function loadState() {
+      try {
+        const stored = localStorage.getItem("apartman_app_state");
+        if (stored) {
+          appState = JSON.parse(stored);
+          if(!appState.settings.adminPassword) appState.settings.adminPassword = "1234"; // Şifre formatı güncellemesi
+        } else {
+          appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        }
+      } catch (e) {
+        console.warn("LocalStorage hatası:", e);
+        appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+      updateVisitorStats();
+    }
+
+    function saveState() {
+      try { localStorage.setItem("apartman_app_state", JSON.stringify(appState)); } 
+      catch (e) { console.warn("LocalStorage hatası:", e); }
+    }
+
+    function showToast(msg, type = "success") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const bg = type === "success" ? "bg-emerald-600" : type === "error" ? "bg-rose-600" : "bg-slate-800";
+      el.className = `${bg} text-white text-xs px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 transform transition-all duration-200 translate-y-2 opacity-0 pointer-events-auto`;
+      el.innerHTML = `<span>${type === "success" ? "✓" : "⚠️"}</span><span>${msg}</span>`;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove("translate-y-2", "opacity-0"));
+      setTimeout(() => { el.classList.add("translate-y-2", "opacity-0"); setTimeout(() => el.remove(), 200); }, 3000);
+    }
+
+    // --- YETKİ (ROL) SİSTEMİ MANTIĞI ---
+    function toggleRoleLogin() {
+        if(currentRole === "admin") {
+            currentRole = "sakin";
+            document.body.setAttribute("data-role", "sakin");
+            document.getElementById("btn-toggle-login").innerHTML = "🔑 Yönetici Girişi";
+            document.getElementById("role-badge").innerHTML = "👁️ SAKİN GÖRÜNÜMÜ";
+            document.getElementById("role-badge").className = "px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 text-slate-600 border border-slate-300";
+            showToast("Sakin Moduna dönüldü. Artık sadece izleme yapılabilir.", "success");
+            renderApp(); // UI hücre imleçlerini kapatmak için tekrar çiz
+        } else {
+            document.getElementById("modal-login").classList.remove("hidden");
+            document.getElementById("modal-login").classList.add("flex");
+            document.getElementById("inp-login-pass").value = "";
+        }
+    }
+
+    let pendingConfirmAction = null;
+    function openConfirmModal(title, desc, onConfirm) {
+      if(currentRole !== "admin") return; // Güvenlik katmanı
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-desc").textContent = desc;
+      pendingConfirmAction = onConfirm;
+      document.getElementById("modal-confirm").classList.remove("hidden");
+      document.getElementById("modal-confirm").classList.add("flex");
+    }
+    function closeConfirmModal() {
+      pendingConfirmAction = null;
+      document.getElementById("modal-confirm").classList.add("hidden");
+      document.getElementById("modal-confirm").classList.remove("flex");
+    }
+
+    // --- SEKME YÖNETİMİ ---
+    const TABS = ["dashboard", "dues", "expenses", "units", "settings"];
+    function switchTab(target) {
+      TABS.forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const view = document.getElementById(`view-${t}`);
+        if (t === target) {
+          btn.className = "tab-button border-b-2 border-indigo-600 text-indigo-600 px-3 py-2 text-xs sm:text-sm font-medium whitespace-nowrap";
+          view.classList.remove("hidden");
+        } else {
+          btn.className = "tab-button border-b-2 border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 px-3 py-2 text-xs sm:text-sm font-medium whitespace-nowrap";
+          view.classList.add("hidden");
+        }
+      });
+      if (target === "dashboard") { renderCharts(); }
+    }
+
+    // --- HESAPLAMA MOTORU (ORİJİNAL) ---
+    function calculateFinancials() {
+      const months = appState.months;
+      const units = appState.apartments;
+      const defaultDue = Number(appState.settings.defaultDue) || 750;
+      const openingBalance = Number(appState.settings.openingBalance) || 0;
+
+      const monthlyIncome = {}; const monthlyExpense = {}; const categoryTotals = {};
+      months.forEach(m => { monthlyIncome[m] = 0; monthlyExpense[m] = 0; });
+      appState.categories.forEach(c => categoryTotals[c] = 0);
+
+      units.forEach(u => { months.forEach(m => { monthlyIncome[m] += (Number(appState.payments[`${u.id}_${m}`]) || 0); }); });
+      appState.expenses.forEach(e => {
+        const amt = Number(e.amount) || 0;
+        if (monthlyExpense[e.month] !== undefined) monthlyExpense[e.month] += amt;
+        if (categoryTotals[e.category] !== undefined) categoryTotals[e.category] += amt; else categoryTotals[e.category] = amt;
+      });
+
+      let currentCumulative = openingBalance;
+      const cashflowRows = []; let totalAllIncome = 0; let totalAllExpense = 0;
+
+      months.forEach(m => {
+        const inc = monthlyIncome[m]; const exp = monthlyExpense[m]; const net = inc - exp;
+        currentCumulative += net; totalAllIncome += inc; totalAllExpense += exp;
+        cashflowRows.push({ month: m, income: inc, expense: exp, net: net, cumulative: currentCumulative });
+      });
+
+      const unitSummary = units.map(u => {
+        let paid = 0; const expected = defaultDue * months.length;
+        months.forEach(m => paid += (Number(appState.payments[`${u.id}_${m}`]) || 0));
+        return { id: u.id, name: u.name, resident: u.resident, notes: u.notes, paid: paid, expected: expected, debt: Math.max(0, expected - paid), rate: expected > 0 ? Math.round((paid / expected) * 100) : 0 };
+      });
+
+      const totalExpected = defaultDue * months.length * units.length;
+      return { monthlyIncome, monthlyExpense, categoryTotals, cashflowRows, totalAllIncome, totalAllExpense, finalKasa: currentCumulative, unitSummary, totalExpected, totalDebt: Math.max(0, totalExpected - totalAllIncome), collectionRate: totalExpected > 0 ? Math.round((totalAllIncome / totalExpected) * 100) : 0 };
+    }
+
+    function fmtCurrency(num) { return (Number(num) || 0).toLocaleString('tr-TR', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " ₺"; }
+
+    // --- GRAFİKLER (BAĞIMSIZ GÖMÜLÜ SVG - İNTERNETSİZ ÇALIŞIR) ---
+    function renderCharts() {
+      const fin = calculateFinancials();
+      const months = appState.months;
+      const shortMonths = months.map(m => m.slice(0, 3));
+
+      // 1. Aylık Gelir vs. Gider Çubuk Grafiği (SVG)
+      const cashEl = document.getElementById("cashflowChartContainer");
+      if (cashEl) {
+        const incomes = months.map(m => fin.monthlyIncome[m] || 0);
+        const expenses = months.map(m => fin.monthlyExpense[m] || 0);
+        const rawMax = Math.max(1000, ...incomes, ...expenses);
+        const step = Math.pow(10, Math.floor(Math.log10(rawMax))) / 2;
+        const maxVal = Math.ceil(rawMax / step) * step;
+
+        const W = 640, H = 240, padL = 58, padR = 14, padT = 16, padB = 30;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const groupW = plotW / months.length;
+        const barW = Math.max(6, Math.min(16, groupW * 0.34));
+
+        let gridSvg = "";
+        for (let i = 0; i <= 4; i++) {
+          const val = (maxVal / 4) * i;
+          const y = padT + plotH - (plotH * i / 4);
+          gridSvg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
+          gridSvg += `<text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="10" fill="#64748b">${Math.round(val).toLocaleString('tr-TR')} ₺</text>`;
+        }
+
+        let barsSvg = "";
+        months.forEach((m, i) => {
+          const cx = padL + groupW * i + groupW / 2;
+          const inc = incomes[i];
+          const exp = expenses[i];
+          const incH = maxVal > 0 ? (inc / maxVal) * plotH : 0;
+          const expH = maxVal > 0 ? (exp / maxVal) * plotH : 0;
+
+          barsSvg += `<rect x="${cx - barW - 1}" y="${padT + plotH - incH}" width="${barW}" height="${incH}" rx="2" fill="#10b981"><title>${m} Gelir: ${inc.toLocaleString('tr-TR')} ₺</title></rect>`;
+          barsSvg += `<rect x="${cx + 1}" y="${padT + plotH - expH}" width="${barW}" height="${expH}" rx="2" fill="#f43f5e"><title>${m} Gider: ${exp.toLocaleString('tr-TR')} ₺</title></rect>`;
+          barsSvg += `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#475569">${shortMonths[i]}</text>`;
+        });
+
+        cashEl.innerHTML = `
+          <div class="chart-legend" style="margin-top:0; margin-bottom:8px;">
+            <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#10b981;"></span>Toplanan Aidat (₺)</span>
+            <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#f43f5e;"></span>Toplam Gider (₺)</span>
+          </div>
+          <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;" role="img" aria-label="Aylık Gelir ve Gider Grafiği">
+            ${gridSvg}
+            ${barsSvg}
+          </svg>
+        `;
+      }
+
+      // 2. Gider Dağılımı Halka Grafiği (SVG)
+      const catEl = document.getElementById("categoryChartContainer");
+      if (catEl) {
+        const colors = ['#6366f1', '#10b981', '#f59e0b', '#ec4899', '#3b82f6', '#8b5cf6', '#14b8a6'];
+        const catLabels = Object.keys(fin.categoryTotals).filter(k => fin.categoryTotals[k] > 0);
+        const catData = catLabels.map(k => fin.categoryTotals[k]);
+        const total = catData.reduce((a, b) => a + b, 0);
+
+        if (total <= 0) {
+          catEl.innerHTML = `<div class="text-center text-xs text-slate-400 py-6">Henüz gider kaydı bulunmuyor.</div>`;
+          return;
+        }
+
+        const size = 200, cx = 100, cy = 100, r = 72, strokeW = 28;
+        const circumference = 2 * Math.PI * r;
+        let offset = 0;
+        let slicesSvg = "";
+
+        catLabels.forEach((label, idx) => {
+          const val = catData[idx];
+          const frac = val / total;
+          const dash = frac * circumference;
+          const color = colors[idx % colors.length];
+          slicesSvg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="transparent" stroke="${color}" stroke-width="${strokeW}" stroke-dasharray="${dash} ${circumference}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"><title>${label}: ${val.toLocaleString('tr-TR')} ₺ (%${Math.round(frac * 100)})</title></circle>`;
+          offset += dash;
+        });
+
+        const legendHtml = catLabels.map((label, idx) => {
+          const val = catData[idx];
+          const pct = Math.round((val / total) * 100);
+          const color = colors[idx % colors.length];
+          return `<span class="chart-legend-item"><span class="chart-legend-dot" style="background:${color};"></span><span>${label}: <strong>${val.toLocaleString('tr-TR')} ₺</strong> (%${pct})</span></span>`;
+        }).join("");
+
+        catEl.innerHTML = `
+          <svg viewBox="0 0 ${size} ${size}" style="width:185px; height:185px; margin:0 auto; display:block;" role="img" aria-label="Gider Dağılımı Grafiği">
+            ${slicesSvg}
+            <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="10" fill="#64748b">Toplam Gider</text>
+            <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">${total.toLocaleString('tr-TR')} ₺</text>
+          </svg>
+          <div class="chart-legend">${legendHtml}</div>
+        `;
+      }
+    }
+
+    // --- ARAYÜZ GÜNCELLEME ---
+    function renderApp() {
+      const fin = calculateFinancials();
+
+      document.getElementById("header-apt-name").textContent = appState.settings.apartmentName;
+      document.getElementById("header-year-badge").textContent = appState.settings.year;
+      document.getElementById("lbl-opening-balance").textContent = fmtCurrency(appState.settings.openingBalance);
+
+      const kpiKasaBadge = document.getElementById("kpi-kasa-badge");
+      document.getElementById("kpi-kasa").textContent = fmtCurrency(fin.finalKasa);
+      if (fin.finalKasa >= 0) {
+        kpiKasaBadge.className = "inline-flex items-center text-xs px-2 py-0.5 rounded-full mt-2 font-medium bg-emerald-50 text-emerald-700 border border-emerald-200";
+        kpiKasaBadge.textContent = "Kasa Artıda (Pozitif)";
+      } else {
+        kpiKasaBadge.className = "inline-flex items-center text-xs px-2 py-0.5 rounded-full mt-2 font-medium bg-rose-50 text-rose-700 border border-rose-200";
+        kpiKasaBadge.textContent = "Kasa Açık Veriyor (Eksi)";
+      }
+
+      document.getElementById("kpi-gelir").textContent = fmtCurrency(fin.totalAllIncome);
+      document.getElementById("kpi-gider").textContent = fmtCurrency(fin.totalAllExpense);
+      document.getElementById("kpi-oran").textContent = `%${fin.collectionRate}`;
+      document.getElementById("kpi-borc-sub").textContent = `Bekleyen Borç: ${fmtCurrency(fin.totalDebt)}`;
+
+      const tbodyCash = document.getElementById("tbl-monthly-cashflow");
+      tbodyCash.innerHTML = fin.cashflowRows.map(row => {
+        const netColor = row.net > 0 ? "text-emerald-600 font-semibold" : row.net < 0 ? "text-rose-600 font-semibold" : "text-slate-400";
+        const badge = row.net > 0 ? '<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 text-emerald-700">Artı</span>' : row.net < 0 ? '<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-rose-50 text-rose-700">Eksi</span>' : '<span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-50 text-slate-500">Nötr</span>';
+        return `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="py-2.5 px-4 font-medium text-slate-800">${row.month}</td>
+            <td class="py-2.5 px-4 text-right text-emerald-700 font-medium">${fmtCurrency(row.income)}</td>
+            <td class="py-2.5 px-4 text-right text-rose-700 font-medium">${fmtCurrency(row.expense)}</td>
+            <td class="py-2.5 px-4 text-right ${netColor}">${row.net>0?'+':''}${fmtCurrency(row.net)}</td>
+            <td class="py-2.5 px-4 text-right ${row.cumulative>=0?'text-slate-800':'text-rose-600'} font-bold">${fmtCurrency(row.cumulative)}</td>
+            <td class="py-2.5 px-4 text-center">${badge}</td>
+          </tr>`;
+      }).join("");
+
+      const netOverall = fin.totalAllIncome - fin.totalAllExpense;
+      document.getElementById("tbl-monthly-cashflow-total").innerHTML = `
+        <td class="py-3 px-4">TOPLAM / KASA</td>
+        <td class="py-3 px-4 text-right text-emerald-700">${fmtCurrency(fin.totalAllIncome)}</td>
+        <td class="py-3 px-4 text-right text-rose-700">${fmtCurrency(fin.totalAllExpense)}</td>
+        <td class="py-3 px-4 text-right ${netOverall >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${netOverall >= 0 ? '+' : ''}${fmtCurrency(netOverall)}</td>
+        <td class="py-3 px-4 text-right text-indigo-700 text-base">${fmtCurrency(fin.finalKasa)}</td>
+        <td class="py-3 px-4 text-center"><span class="text-xs text-slate-500">Bakiye</span></td>`;
+
+      renderDuesMatrix(fin);
+      renderExpensesView(fin);
+      renderUnitsGrid(fin);
+
+      document.getElementById("inp-set-aptname").value = appState.settings.apartmentName;
+      document.getElementById("inp-set-year").value = appState.settings.year;
+      document.getElementById("inp-set-defaultdue").value = appState.settings.defaultDue;
+      document.getElementById("inp-set-openingbalance").value = appState.settings.openingBalance;
+
+      renderCharts();
+    }
+
+    let onlyDebtorsFilter = false;
+    function renderDuesMatrix(fin) {
+      const months = appState.months;
+      const defaultDue = Number(appState.settings.defaultDue) || 750;
+
+      const headerRow = document.getElementById("matrix-header-row");
+      const monthCols = months.map(m => `<th class="py-2 px-2 border border-slate-200 text-center min-w-[70px] font-semibold">${m}</th>`).join("");
+      headerRow.innerHTML = `<th class="py-2.5 px-3 border border-slate-200 min-w-[130px]">Daire No</th>${monthCols}<th class="py-2.5 px-3 border border-slate-200 text-right min-w-[90px] bg-slate-200">Toplam Ödenen</th><th class="py-2.5 px-3 border border-slate-200 text-right min-w-[90px] bg-rose-50 text-rose-700">Kalan Borç</th><th class="py-2.5 px-2 border border-slate-200 text-center min-w-[60px]">İşlem</th>`;
+
+      const tbody = document.getElementById("matrix-body");
+      const filteredUnits = onlyDebtorsFilter ? fin.unitSummary.filter(u => u.debt > 0) : fin.unitSummary;
+
+      tbody.innerHTML = filteredUnits.map(u => {
+        const cells = months.map(m => {
+          const key = `${u.id}_${m}`;
+          const val = Number(appState.payments[key]) || 0;
+          let cellClass = "bg-slate-50/60 text-slate-400";
+          let badge = "0";
+
+          if (val >= defaultDue) { cellClass = "bg-emerald-50 text-emerald-800 font-semibold border-emerald-200"; badge = `${val} ₺`; } 
+          else if (val > 0) { cellClass = "bg-amber-50 text-amber-800 font-semibold border-amber-200"; badge = `${val} ₺`; }
+
+          // Yetki Kontrolü: Adminse tıklanabilir, değilse cursor-default
+          const cursorClass = currentRole === 'admin' ? "cursor-pointer hover:bg-slate-100" : "cursor-default";
+          const clickAttr = currentRole === 'admin' ? `onclick="openPaymentModal(${u.id}, '${m}')"` : "";
+
+          return `<td class="p-1 border border-slate-200 text-center ${cursorClass} transition-colors" ${clickAttr} title="${u.name} - ${m}"><div class="py-1 px-1.5 rounded text-[11px] ${cellClass}">${badge}</div></td>`;
+        }).join("");
+
+        return `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="py-2 px-3 border border-slate-200 font-medium text-slate-900">
+              <div class="flex items-center justify-between"><span>${u.name}</span><span class="text-[10px] text-slate-400 truncate max-w-[70px]">${u.resident || ''}</span></div>
+            </td>
+            ${cells}
+            <td class="py-2 px-3 border border-slate-200 text-right font-bold text-slate-800 bg-slate-50/70">${fmtCurrency(u.paid)}</td>
+            <td class="py-2 px-3 border border-slate-200 text-right font-bold ${u.debt > 0 ? 'text-rose-600 bg-rose-50/40' : 'text-slate-300'}">${fmtCurrency(u.debt)}</td>
+            <td class="py-2 px-2 border border-slate-200 text-center">
+              <button onclick="openReceiptModal(${u.id})" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium p-1 hover:bg-indigo-50 rounded" title="Ekstre / Makbuz">📄 Fiş</button>
+            </td>
+          </tr>`;
+      }).join("");
+
+      const footerRow = document.getElementById("matrix-footer-row");
+      const monthTotals = months.map(m => `<td class="py-2 px-2 border border-slate-200 text-center text-emerald-800">${fmtCurrency(fin.monthlyIncome[m])}</td>`).join("");
+      footerRow.innerHTML = `<td class="py-2.5 px-3 border border-slate-200 font-bold">TOPLAM TAHSİLAT</td>${monthTotals}<td class="py-2.5 px-3 border border-slate-200 text-right text-emerald-700 font-bold">${fmtCurrency(fin.totalAllIncome)}</td><td class="py-2.5 px-3 border border-slate-200 text-right text-rose-700 font-bold">${fmtCurrency(fin.totalDebt)}</td><td class="py-2.5 px-2 border border-slate-200 text-center"></td>`;
+
+      if (document.getElementById("sel-bulk-month").options.length === 0) {
+        document.getElementById("sel-bulk-month").innerHTML = months.map(m => `<option value="${m}">${m} Ayı</option>`).join("");
+      }
+    }
+
+    function renderExpensesView(fin) {
+      const months = appState.months;
+      document.getElementById("expense-matrix-header").innerHTML = `<th class="py-2.5 px-3 border border-slate-200 min-w-[160px]">Gider Kalemi</th>` + months.map(m => `<th class="py-2 px-2 border border-slate-200 text-center min-w-[70px] font-semibold">${m}</th>`).join("") + `<th class="py-2.5 px-3 border border-slate-200 text-right min-w-[90px] bg-rose-100 text-rose-800">Yıllık Toplam</th>`;
+
+      document.getElementById("expense-matrix-body").innerHTML = appState.categories.map(cat => {
+        let catYearTotal = 0;
+        const cells = months.map(m => {
+          const sum = appState.expenses.filter(e => e.category === cat && e.month === m).reduce((acc, curr) => acc + (Number(curr.amount) || 0), 0);
+          catYearTotal += sum;
+          return `<td class="py-2 px-2 border border-slate-200 text-center ${sum > 0 ? 'font-semibold text-rose-700 bg-rose-50/50' : 'text-slate-300'}">${sum > 0 ? sum.toLocaleString('tr-TR') : '-'}</td>`;
+        }).join("");
+        return `<tr class="hover:bg-slate-50 transition-colors"><td class="py-2 px-3 border border-slate-200 font-medium text-slate-900">${cat}</td>${cells}<td class="py-2 px-3 border border-slate-200 text-right font-bold text-rose-700 bg-rose-50/80">${fmtCurrency(catYearTotal)}</td></tr>`;
+      }).join("");
+
+      document.getElementById("expense-matrix-footer").innerHTML = `<td class="py-2.5 px-3 border border-slate-200 font-bold">TOPLAM GİDER</td>` + months.map(m => `<td class="py-2.5 px-2 border border-slate-200 text-center text-rose-700 font-bold">${fin.monthlyExpense[m] > 0 ? fmtCurrency(fin.monthlyExpense[m]) : '-'}</td>`).join("") + `<td class="py-2.5 px-3 border border-slate-200 text-right text-rose-700 font-bold text-sm">${fmtCurrency(fin.totalAllExpense)}</td>`;
+
+      renderExpenseListTable();
+    }
+
+    function renderExpenseListTable() {
+      const monthFilter = document.getElementById("sel-filter-expense-month").value;
+      const catFilter = document.getElementById("sel-filter-expense-cat").value;
+      let list = appState.expenses;
+      if (monthFilter && monthFilter !== "ALL") list = list.filter(e => e.month === monthFilter);
+      if (catFilter && catFilter !== "ALL") list = list.filter(e => e.category === catFilter);
+
+      document.getElementById("lbl-expense-count").textContent = `${list.length} kayıt`;
+      document.getElementById("tbl-expense-list-body").innerHTML = list.map(e => {
+        // Yetki: İşlem butonları sadece yöneticide görünür, normal sakinde '-' yazar.
+        const actionBtn = currentRole === 'admin' 
+           ? `<button onclick="editExpense('${e.id}')" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium px-1.5 py-0.5 hover:bg-indigo-50 rounded">Düzenle</button><button onclick="deleteExpense('${e.id}')" class="text-xs text-rose-600 hover:text-rose-800 font-medium px-1.5 py-0.5 hover:bg-rose-50 rounded">Sil</button>` 
+           : `<span class="text-slate-400">-</span>`;
+
+        return `
+        <tr class="hover:bg-slate-50/80 transition-colors">
+          <td class="py-2.5 px-3 font-medium text-slate-800">${e.month}</td>
+          <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-700 border border-slate-200">${e.category}</span></td>
+          <td class="py-2.5 px-3 text-slate-600">${e.description || '-'}</td>
+          <td class="py-2.5 px-3 text-right font-bold text-rose-600">${fmtCurrency(e.amount)}</td>
+          <td class="py-2.5 px-3 text-center admin-only">${actionBtn}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderUnitsGrid(fin) {
+      document.getElementById("units-grid").innerHTML = fin.unitSummary.map(u => {
+        const actionBtns = currentRole === 'admin'
+           ? `<button onclick="editUnit(${u.id})" class="text-indigo-600 hover:text-indigo-800 font-medium">Bilgileri Düzenle</button>
+              <div class="flex items-center gap-1.5"><button onclick="openReceiptModal(${u.id})" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md font-medium">📄 Ekstre</button><button onclick="deleteUnit(${u.id})" class="text-rose-500 hover:text-rose-700 p-1" title="Daireyi Sil">🗑️</button></div>`
+           : `<div class="flex justify-end w-full"><button onclick="openReceiptModal(${u.id})" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md font-medium">📄 Fiş / Ekstre İncele</button></div>`;
+
+        return `
+        <div class="bg-white p-4 rounded-xl border ${u.debt > 0 ? 'border-amber-200 bg-amber-50/10' : 'border-slate-200'} shadow-xs space-y-3">
+          <div class="flex items-start justify-between">
+            <div><h3 class="font-bold text-slate-900 text-sm">${u.name}</h3><p class="text-xs text-slate-500">${u.resident || 'Bilinmiyor'}</p></div>
+            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full ${u.debt > 0 ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${u.debt > 0 ? `Borç: ${fmtCurrency(u.debt)}` : 'Borcu Yok'}</span>
+          </div>
+          <div class="space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-2">
+            <div class="flex justify-between"><span class="text-slate-400">Yıllık Tahakkuk:</span><span class="font-medium">${fmtCurrency(u.expected)}</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Toplam Ödenen:</span><span class="font-bold text-emerald-600">${fmtCurrency(u.paid)}</span></div>
+            <div class="w-full bg-slate-100 rounded-full h-1.5 mt-1 overflow-hidden"><div class="bg-emerald-500 h-1.5 rounded-full" style="width: ${Math.min(100, u.rate)}%"></div></div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">${actionBtns}</div>
+        </div>`;
+      }).join("");
+    }
+
+    // --- MODAL İŞLEMLERİ (Sadece Yönetici İçi) ---
+    function openPaymentModal(unitId, month) {
+      if(currentRole !== "admin") return;
+      document.getElementById("sel-modal-pay-unit").innerHTML = appState.apartments.map(a => `<option value="${a.id}">${a.name} (${a.resident || ''})</option>`).join("");
+      document.getElementById("sel-modal-pay-month").innerHTML = appState.months.map(m => `<option value="${m}">${m}</option>`).join("");
+      document.getElementById("sel-modal-pay-unit").value = unitId; document.getElementById("sel-modal-pay-month").value = month;
+      const currentVal = appState.payments[`${unitId}_${month}`];
+      document.getElementById("inp-modal-pay-amount").value = (currentVal !== undefined && currentVal !== null) ? currentVal : appState.settings.defaultDue;
+      document.getElementById("modal-payment").classList.remove("hidden"); document.getElementById("modal-payment").classList.add("flex");
+    }
+
+    function openExpenseModal(expenseId = null) {
+      if(currentRole !== "admin") return;
+      document.getElementById("sel-modal-exp-month").innerHTML = appState.months.map(m => `<option value="${m}">${m}</option>`).join("");
+      document.getElementById("sel-modal-exp-cat").innerHTML = appState.categories.map(c => `<option value="${c}">${c}</option>`).join("");
+      if (expenseId) {
+        const exp = appState.expenses.find(e => e.id === expenseId);
+        document.getElementById("modal-expense-title").textContent = "Gideri Düzenle";
+        document.getElementById("inp-modal-exp-id").value = exp.id; document.getElementById("sel-modal-exp-month").value = exp.month; document.getElementById("sel-modal-exp-cat").value = exp.category; document.getElementById("inp-modal-exp-amount").value = exp.amount; document.getElementById("inp-modal-exp-desc").value = exp.description || "";
+      } else {
+        document.getElementById("modal-expense-title").textContent = "Yeni Gider Ekle";
+        document.getElementById("inp-modal-exp-id").value = ""; document.getElementById("sel-modal-exp-month").value = appState.months[new Date().getMonth()] || "Şubat"; document.getElementById("inp-modal-exp-amount").value = ""; document.getElementById("inp-modal-exp-desc").value = "";
+      }
+      document.getElementById("modal-expense").classList.remove("hidden"); document.getElementById("modal-expense").classList.add("flex");
+    }
+
+    function openUnitModal(unitId = null) {
+      if(currentRole !== "admin") return;
+      if (unitId) {
+        const u = appState.apartments.find(a => a.id === unitId);
+        document.getElementById("modal-unit-title").textContent = "Daire Bilgilerini Düzenle";
+        document.getElementById("inp-modal-unit-id").value = u.id; document.getElementById("inp-modal-unit-name").value = u.name; document.getElementById("inp-modal-unit-resident").value = u.resident || ""; document.getElementById("inp-modal-unit-notes").value = u.notes || "";
+      } else {
+        document.getElementById("modal-unit-title").textContent = "Yeni Daire Ekle";
+        document.getElementById("inp-modal-unit-id").value = ""; document.getElementById("inp-modal-unit-name").value = `DAİRE:${appState.apartments.length + 1}`; document.getElementById("inp-modal-unit-resident").value = ""; document.getElementById("inp-modal-unit-notes").value = "";
+      }
+      document.getElementById("modal-unit").classList.remove("hidden"); document.getElementById("modal-unit").classList.add("flex");
+    }
+
+    function editExpense(id) { openExpenseModal(id); }
+    function deleteExpense(id) {
+      if(currentRole !== "admin") return;
+      const exp = appState.expenses.find(e => e.id === id);
+      if(!exp) return;
+      openConfirmModal("Gideri Sil", `"${exp.category} - ${exp.amount} ₺" kaydını silmek istediğinizden emin misiniz?`, () => {
+        appState.expenses = appState.expenses.filter(e => e.id !== id); saveState(); renderApp(); showToast("Gider kaydı silindi.", "success");
+      });
+    }
+
+    function editUnit(id) { openUnitModal(id); }
+    function deleteUnit(id) {
+      if(currentRole !== "admin") return;
+      const u = appState.apartments.find(a => a.id === id);
+      openConfirmModal("Daireyi Sil", `"${u.name}" kaydını ve ödeme geçmişini silmek istediğinizden emin misiniz?`, () => {
+        appState.apartments = appState.apartments.filter(a => a.id !== id); saveState(); renderApp(); showToast("Daire silindi.", "success");
+      });
+    }
+
+    // Makbuz Herkese Açık
+    function openReceiptModal(unitId) {
+      const u = appState.apartments.find(a => a.id === unitId); if (!u) return;
+      document.getElementById("receipt-apt-title").textContent = appState.settings.apartmentName; document.getElementById("receipt-year").textContent = appState.settings.year; document.getElementById("receipt-unit-name").textContent = u.name; document.getElementById("receipt-resident-name").textContent = u.resident || "Kat Maliki"; document.getElementById("receipt-date").textContent = new Date().toLocaleDateString('tr-TR');
+      let totDue = 0; let totPaid = 0;
+      const rows = appState.months.map(m => {
+        const due = Number(appState.settings.defaultDue) || 750; const paid = Number(appState.payments[`${u.id}_${m}`]) || 0; const rem = Math.max(0, due - paid); totDue += due; totPaid += paid;
+        return `<tr class="hover:bg-slate-50"><td class="py-1.5 px-3 font-medium text-slate-800">${m}</td><td class="py-1.5 px-3 text-right text-slate-600">${fmtCurrency(due)}</td><td class="py-1.5 px-3 text-right text-emerald-700 font-semibold">${fmtCurrency(paid)}</td><td class="py-1.5 px-3 text-right ${rem > 0 ? 'text-rose-600 font-bold' : 'text-slate-300'}">${rem > 0 ? fmtCurrency(rem) : '-'}</td></tr>`;
+      }).join("");
+      document.getElementById("receipt-table-body").innerHTML = rows; document.getElementById("receipt-tot-due").textContent = fmtCurrency(totDue); document.getElementById("receipt-tot-paid").textContent = fmtCurrency(totPaid);
+      const totalBalance = Math.max(0, totDue - totPaid); document.getElementById("receipt-tot-balance").textContent = fmtCurrency(totalBalance);
+      const statusBadge = document.getElementById("receipt-status-badge");
+      if (totalBalance === 0) { statusBadge.className = "inline-block mt-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-100 text-emerald-800"; statusBadge.textContent = "Borcu Yoktur (Ödemeler Tam)"; } 
+      else { statusBadge.className = "inline-block mt-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-rose-100 text-rose-800"; statusBadge.textContent = `Toplam Borç: ${fmtCurrency(totalBalance)}`; }
+      document.getElementById("modal-receipt").classList.remove("hidden"); document.getElementById("modal-receipt").classList.add("flex");
+    }
+
+    // --- CSV VE YEDEK İNDİRME MODÜLLERİ (SORUN GİDERİLDİ) ---
+    function downloadFile(filename, content, type = 'text/csv;charset=utf-8;') {
+      const blob = new Blob([content], { type: type }); const link = document.createElement("a"); const url = URL.createObjectURL(blob);
+      link.setAttribute("href", url); link.setAttribute("download", filename); link.style.visibility = 'hidden';
+      document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+    }
+
+    function exportDuesCSV() {
+      let csv = "Daire No;Sakin;" + appState.months.join(";") + ";Toplam Odenen;Kalan Borc\n";
+      const fin = calculateFinancials();
+      fin.unitSummary.forEach(u => {
+        const row = [`"${u.name}"`, `"${u.resident || ''}"`];
+        appState.months.forEach(m => row.push(appState.payments[`${u.id}_${m}`] || 0));
+        row.push(u.paid); row.push(u.debt); csv += row.join(";") + "\n";
+      });
+      downloadFile(`Apartman_Aidat_Cizelgesi_${appState.settings.year}.csv`, "\uFEFF" + csv); showToast("Aidat çizelgesi (CSV) indirildi.");
+    }
+
+    function exportExpensesCSV() {
+      let csv = "Donem;Kategori;Aciklama;Tutar (TL)\n";
+      appState.expenses.forEach(e => csv += `"${e.month}";"${e.category}";"${e.description || ''}";${e.amount}\n`);
+      downloadFile(`Apartman_Gider_Pusulasi_${appState.settings.year}.csv`, "\uFEFF" + csv); showToast("Gider pusulası (CSV) indirildi.");
+    }
+
+    function exportCashflowCSV() {
+      const fin = calculateFinancials(); let csv = "Ay;Toplanan Aidat;Toplam Gider;Net Fark;Kumulatif Kasa\n";
+      fin.cashflowRows.forEach(r => csv += `"${r.month}";${r.income};${r.expense};${r.net};${r.cumulative}\n`);
+      downloadFile(`Apartman_Kasa_Raporu_${appState.settings.year}.csv`, "\uFEFF" + csv); showToast("Kasa raporu (CSV) indirildi.");
+    }
+
+    function exportAllJSON() {
+      const jsonStr = JSON.stringify(appState, null, 2);
+      downloadFile(`Apartman_Yedek_${appState.settings.year}_${new Date().toISOString().slice(0, 10)}.json`, jsonStr, 'application/json'); showToast("Tam sistem yedeği indirildi.");
+    }
+
+    // --- EVENT LISTENERS (TÜM BAĞLANTILAR) ---
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+
+      // Sekmeler
+      TABS.forEach(t => { document.getElementById(`tab-btn-${t}`).addEventListener("click", () => switchTab(t)); });
+
+      // Yönetici Girişi ve Şifre
+      document.getElementById("btn-toggle-login").addEventListener("click", toggleRoleLogin);
+      document.getElementById("btn-close-login").addEventListener("click", () => {
+          document.getElementById("modal-login").classList.add("hidden"); document.getElementById("modal-login").classList.remove("flex");
+      });
+      document.getElementById("btn-confirm-login").addEventListener("click", () => {
+        if(document.getElementById("inp-login-pass").value === appState.settings.adminPassword) {
+            currentRole = "admin"; document.body.setAttribute("data-role", "admin");
+            document.getElementById("btn-toggle-login").innerHTML = "🔓 Çıkış Yap"; document.getElementById("role-badge").innerHTML = "🛡️ YÖNETİCİ";
+            document.getElementById("role-badge").className = "px-2 py-0.5 text-[10px] font-bold rounded-full bg-rose-100 text-rose-700 border border-rose-300";
+            document.getElementById("modal-login").classList.add("hidden"); document.getElementById("modal-login").classList.remove("flex");
+            showToast("Yönetici girişi başarılı."); renderApp();
+        } else { showToast("Hatalı Şifre!", "error"); }
+      });
+      
+      document.getElementById("btn-change-password").addEventListener("click", () => {
+          const oldPass = document.getElementById("inp-old-pass").value;
+          const newPass = document.getElementById("inp-new-pass").value;
+          const newPassConf = document.getElementById("inp-new-pass-confirm").value;
+          if (oldPass !== appState.settings.adminPassword) { showToast("Mevcut şifre hatalı!", "error"); return; }
+          if (newPass.length < 4) { showToast("Yeni şifre en az 4 karakter olmalı.", "error"); return; }
+          if (newPass !== newPassConf) { showToast("Yeni şifreler eşleşmiyor!", "error"); return; }
+          appState.settings.adminPassword = newPass; saveState(); showToast("Şifreniz başarıyla güncellendi.");
+          document.getElementById("inp-old-pass").value = ""; document.getElementById("inp-new-pass").value = ""; document.getElementById("inp-new-pass-confirm").value = "";
+      });
+
+      // Hızlı Butonlar
+      document.getElementById("btn-quick-expense").addEventListener("click", () => openExpenseModal());
+      document.getElementById("btn-add-expense-modal").addEventListener("click", () => openExpenseModal());
+      document.getElementById("btn-quick-payment").addEventListener("click", () => openPaymentModal(appState.apartments[0].id, "Şubat"));
+      document.getElementById("btn-add-unit-modal").addEventListener("click", () => openUnitModal());
+
+      // ONAY MODALI
+      document.getElementById("btn-confirm-cancel").addEventListener("click", closeConfirmModal);
+      document.getElementById("btn-confirm-ok").addEventListener("click", () => { if (pendingConfirmAction) pendingConfirmAction(); closeConfirmModal(); });
+
+      // DIŞA AKTARMA (MODAL İÇİ VE AYARLAR SEKME İÇİ BAĞLANTILAR DÜZELTİLDİ)
+      document.getElementById("btn-export-modal").addEventListener("click", () => { document.getElementById("modal-export").classList.remove("hidden"); document.getElementById("modal-export").classList.add("flex"); });
+      document.getElementById("btn-close-modal-export").addEventListener("click", () => { document.getElementById("modal-export").classList.add("hidden"); document.getElementById("modal-export").classList.remove("flex"); });
+      
+      // Modal içi Dışa Aktar Butonları
+      document.getElementById("btn-exp-dues").addEventListener("click", exportDuesCSV);
+      document.getElementById("btn-exp-expenses").addEventListener("click", exportExpensesCSV);
+      document.getElementById("btn-exp-cashflow").addEventListener("click", exportCashflowCSV);
+      document.getElementById("btn-exp-all-json").addEventListener("click", exportAllJSON);
+
+      // Ayarlar Sekmesi Dışa Aktar Butonları
+      document.getElementById("btn-export-dues-csv").addEventListener("click", exportDuesCSV);
+      document.getElementById("btn-export-expenses-csv").addEventListener("click", exportExpensesCSV);
+      document.getElementById("btn-download-backup").addEventListener("click", exportAllJSON);
+
+      // Yedek Yükleme (Sadece Yönetici)
+      document.getElementById("inp-upload-backup").addEventListener("change", (e) => {
+        if(currentRole !== "admin") return;
+        const file = e.target.files[0]; if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          try {
+            const data = JSON.parse(event.target.result);
+            if (data.apartments && data.payments && data.expenses) { appState = data; saveState(); renderApp(); showToast("Yedek başarıyla geri yüklendi!"); } 
+            else { showToast("Geçersiz yedek dosyası formatı.", "error"); }
+          } catch (err) { showToast("Dosya okunurken hata oluştu.", "error"); }
+        };
+        reader.readAsText(file);
+      });
+
+      // Modallar Kapat/Kaydet
+      document.getElementById("btn-close-modal-payment").addEventListener("click", () => { document.getElementById("modal-payment").classList.add("hidden"); document.getElementById("modal-payment").classList.remove("flex"); });
+      document.getElementById("btn-cancel-modal-payment").addEventListener("click", () => { document.getElementById("modal-payment").classList.add("hidden"); document.getElementById("modal-payment").classList.remove("flex"); });
+      document.getElementById("btn-quick-full-pay").addEventListener("click", () => { document.getElementById("inp-modal-pay-amount").value = appState.settings.defaultDue; });
+      document.getElementById("btn-quick-zero-pay").addEventListener("click", () => { document.getElementById("inp-modal-pay-amount").value = 0; });
+      document.getElementById("btn-save-modal-payment").addEventListener("click", () => {
+        if(currentRole !== 'admin') return;
+        const uid = Number(document.getElementById("sel-modal-pay-unit").value); const m = document.getElementById("sel-modal-pay-month").value; const amt = Number(document.getElementById("inp-modal-pay-amount").value) || 0;
+        appState.payments[`${uid}_${m}`] = amt; saveState(); renderApp();
+        document.getElementById("modal-payment").classList.add("hidden"); document.getElementById("modal-payment").classList.remove("flex"); showToast("Aidat tahsilatı kaydedildi.");
+      });
+
+      document.getElementById("btn-bulk-pay").addEventListener("click", () => {
+        if(currentRole !== 'admin') return;
+        const m = document.getElementById("sel-bulk-month").value; const due = Number(appState.settings.defaultDue) || 750;
+        openConfirmModal("Toplu Aidat Girişi", `Tüm daireler için "${m}" ayı aidatını ${due} ₺ (Ödendi) olarak kaydetmek istiyor musunuz?`, () => {
+          appState.apartments.forEach(u => { appState.payments[`${u.id}_${m}`] = due; }); saveState(); renderApp(); showToast(`${m} ayı tüm daireler için ödendi yapıldı.`);
+        });
+      });
+
+      document.getElementById("btn-close-modal-expense").addEventListener("click", () => { document.getElementById("modal-expense").classList.add("hidden"); document.getElementById("modal-expense").classList.remove("flex"); });
+      document.getElementById("btn-cancel-modal-expense").addEventListener("click", () => { document.getElementById("modal-expense").classList.add("hidden"); document.getElementById("modal-expense").classList.remove("flex"); });
+      document.getElementById("btn-save-modal-expense").addEventListener("click", () => {
+        if(currentRole !== 'admin') return;
+        const id = document.getElementById("inp-modal-exp-id").value; const month = document.getElementById("sel-modal-exp-month").value; const cat = document.getElementById("sel-modal-exp-cat").value; const amt = Number(document.getElementById("inp-modal-exp-amount").value) || 0; const desc = document.getElementById("inp-modal-exp-desc").value.trim();
+        if (amt <= 0) { showToast("Lütfen geçerli bir tutar girin.", "error"); return; }
+        if (id) {
+          const exp = appState.expenses.find(e => e.id === id);
+          if (exp) { exp.month = month; exp.category = cat; exp.amount = amt; exp.description = desc; } showToast("Gider güncellendi.");
+        } else {
+          appState.expenses.push({ id: "exp_" + Date.now(), month, category: cat, amount: amt, description: desc }); showToast("Yeni gider eklendi.");
+        }
+        saveState(); renderApp(); document.getElementById("modal-expense").classList.add("hidden"); document.getElementById("modal-expense").classList.remove("flex");
+      });
+
+      document.getElementById("btn-close-modal-unit").addEventListener("click", () => { document.getElementById("modal-unit").classList.add("hidden"); document.getElementById("modal-unit").classList.remove("flex"); });
+      document.getElementById("btn-cancel-modal-unit").addEventListener("click", () => { document.getElementById("modal-unit").classList.add("hidden"); document.getElementById("modal-unit").classList.remove("flex"); });
+      document.getElementById("btn-save-modal-unit").addEventListener("click", () => {
+        if(currentRole !== 'admin') return;
+        const id = document.getElementById("inp-modal-unit-id").value; const name = document.getElementById("inp-modal-unit-name").value.trim(); const res = document.getElementById("inp-modal-unit-resident").value.trim(); const notes = document.getElementById("inp-modal-unit-notes").value.trim();
+        if (!name) { showToast("Daire adı zorunludur.", "error"); return; }
+        if (id) { const u = appState.apartments.find(a => a.id === Number(id)); if (u) { u.name = name; u.resident = res; u.notes = notes; } showToast("Daire güncellendi."); } 
+        else { const newId = (appState.apartments.reduce((m, u) => Math.max(m, u.id), 0)) + 1; appState.apartments.push({ id: newId, name, resident: res, notes }); showToast("Yeni daire eklendi."); }
+        saveState(); renderApp(); document.getElementById("modal-unit").classList.add("hidden"); document.getElementById("modal-unit").classList.remove("flex");
+      });
+
+      document.getElementById("btn-save-settings").addEventListener("click", () => {
+        if(currentRole !== 'admin') return;
+        appState.settings.apartmentName = document.getElementById("inp-set-aptname").value.trim() || "Apartman Yönetimi"; appState.settings.year = Number(document.getElementById("inp-set-year").value) || 2026; appState.settings.defaultDue = Number(document.getElementById("inp-set-defaultdue").value) || 750; appState.settings.openingBalance = Number(document.getElementById("inp-set-openingbalance").value) || 0;
+        saveState(); renderApp(); showToast("Ayarlar başarıyla kaydedildi.");
+      });
+
+      document.getElementById("btn-reset-initial").addEventListener("click", () => {
+        if(currentRole !== 'admin') return;
+        openConfirmModal("Verileri Sıfırla", "Tüm değişiklikler silinip Excel varsayılanlarına dönülecek. Onaylıyor musunuz?", () => {
+          appState = JSON.parse(JSON.stringify(DEFAULT_DATA)); saveState(); renderApp(); showToast("Veriler orijinal hale sıfırlandı.");
+        });
+      });
+
+      document.getElementById("btn-close-modal-receipt").addEventListener("click", () => { document.getElementById("modal-receipt").classList.add("hidden"); document.getElementById("modal-receipt").classList.remove("flex"); });
+      document.getElementById("btn-print-receipt").addEventListener("click", () => window.print());
+      document.getElementById("btn-copy-receipt").addEventListener("click", () => {
+        const text = document.getElementById("printable-area").innerText;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast("Ekstre metni kopyalandı.")).catch(() => showToast("Kopyalama desteklenmiyor.", "error"));
+        } else { showToast("Bu görüntüleyicide otomatik kopyalama desteklenmiyor.", "error"); }
+      });
+
+      document.getElementById("btn-filter-unpaid").addEventListener("click", (e) => {
+        onlyDebtorsFilter = !onlyDebtorsFilter;
+        e.target.className = onlyDebtorsFilter ? "px-3 py-1.5 bg-rose-100 text-rose-800 text-xs font-semibold rounded-lg border border-rose-300 transition-colors" : "px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-lg border border-slate-200 transition-colors";
+        e.target.textContent = onlyDebtorsFilter ? "Tüm Daireleri Göster" : "Sadece Borçluları Göster";
+        renderDuesMatrix(calculateFinancials());
+      });
+
+      document.getElementById("btn-expense-view-matrix").addEventListener("click", () => { document.getElementById("btn-expense-view-matrix").className = "px-3 py-1.5 rounded-lg bg-white shadow-xs text-slate-800"; document.getElementById("btn-expense-view-list").className = "px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-800"; document.getElementById("expense-container-matrix").classList.remove("hidden"); document.getElementById("expense-container-list").classList.add("hidden"); });
+      document.getElementById("btn-expense-view-list").addEventListener("click", () => { document.getElementById("btn-expense-view-list").className = "px-3 py-1.5 rounded-lg bg-white shadow-xs text-slate-800"; document.getElementById("btn-expense-view-matrix").className = "px-3 py-1.5 rounded-lg text-slate-500 hover:text-slate-800"; document.getElementById("expense-container-list").classList.remove("hidden"); document.getElementById("expense-container-matrix").classList.add("hidden"); renderExpenseListTable(); });
+      
+      const selExpM = document.getElementById("sel-filter-expense-month"); selExpM.innerHTML = '<option value="ALL">Tüm Aylar</option>' + appState.months.map(m => `<option value="${m}">${m}</option>`).join(""); selExpM.addEventListener("change", renderExpenseListTable);
+      const selExpC = document.getElementById("sel-filter-expense-cat"); selExpC.innerHTML = '<option value="ALL">Tüm Kategoriler</option>' + appState.categories.map(c => `<option value="${c}">${c}</option>`).join(""); selExpC.addEventListener("change", renderExpenseListTable);
+
+      // İlk Render İşlemi
+      renderApp();
+    });
+  </script>
+</body>
+</html>
